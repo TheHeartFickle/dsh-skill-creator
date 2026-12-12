@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseSkillFrontmatter, createProvider } from '../lib/skill.js';
 import * as plugin from '../lib/index.js';
-import * as invariant from '../lib/invariant.js';
 
 test('parseSkillFrontmatter extracts metadata and body', () => {
   const raw = `---
@@ -47,15 +46,13 @@ test('createProvider get returns SKILL.md body without frontmatter', async () =>
   const [candidate] = await provider.list();
   const definition = await provider.get(candidate);
   assert.equal(definition.name, 'dsh-skill-creator');
-  assert.equal(definition.content, (await readFile(new URL('../dsh-skill-creator/SKILL.md', import.meta.url), 'utf8')).split(/^---$/m).slice(2).join('---').trim());
+  const raw = (await readFile(new URL('../dsh-skill-creator/SKILL.md', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
+  assert.equal(definition.content, raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
   assert.match(definition.content, /^# DSH Skill Creator/);
 });
 
-test('plugin and invariant exports follow the Cordis plugin shape', () => {
+test('plugin exports follow the Cordis plugin shape', () => {
   assert.equal(plugin.name, 'dsh-skill-creator');
   assert.deepEqual(plugin.inject, ['skills']);
   assert.equal(typeof plugin.apply, 'function');
-  assert.equal(invariant.name, 'dsh-skill-creator-invariant');
-  assert.deepEqual(invariant.inject, ['invariants']);
-  assert.equal(typeof invariant.apply, 'function');
 });

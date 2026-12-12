@@ -11,23 +11,27 @@
 
 ## 安装
 
-### 官方 npm / DSH CLI（发布 npm 后）
-
 ```sh
 dsh plugin --profile web add @the-heart-fickle/dsh-skill-creator@latest
 ```
 
-### plugin-registry
-
-打包并安装：
+本地开发时直接安装链接目录（`package.json` 里会写入 `link:` 依赖并登记到 `dsh.profile.bundles`）：
 
 ```sh
-node scripts/package-registry.mjs
-dsh registry install ./registry
-dsh registry enable the-heart-fickle/dsh-skill-creator
+dsh plugin --profile web add D:/Project/DeepSeek-Harness/dsh-skill-creator
 ```
 
-`registry/` 是本地生成的安装暂存目录，不会提交到仓库。
+插件通过 `package.json` 的 `dsh.bundle.patch` 声明配置层；`cordis.patch.yml` 插入的插件行会挂载内置的 skill 提供方。
+
+## 版本兼容
+
+- 支持 DSH `0.2.0-rc.1` 至 `0.3.x`，由 `package.json` 的 `engines.dsh`（`>=0.2.0-rc.1 <0.4.0`）声明。
+- 依赖宿主提供的 `@deepseek-ai/dsh-skill`（`>=0.2.0-rc.1 <0.4.0`）与 `@deepseek-ai/cordis`（`>=4.2.0-alpha.1 <4.3.0`）；`dsh-skill` 的 `SkillProvider` 接口在 0.2.x 与 0.3.0-rc.1 之间保持兼容。
+
+## 0.3.0 适配说明
+
+- 删除 `./invariant` 配套与 `@deepseek-ai/dsh-invariants` 依赖：该服务从 DSH 0.2.0-rc.2 起已被官方移除。
+- 删除 `dsh.plugin.json` 与旧 registry 打包脚本：官方 CLI 自 0.2 起已无 `dsh registry` 命令，插件分发只依赖 `package.json` 的 `dsh.bundle.patch`。
 
 ## 磁盘写入说明
 

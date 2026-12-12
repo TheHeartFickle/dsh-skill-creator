@@ -1,27 +1,23 @@
 {
   "name": "@the-heart-fickle/dsh-skill-creator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DSH plugin that bundles the dsh-skill-creator skill: create, benchmark, review, and iterate DSH skills.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
-    "./invariant": "./lib/invariant.js",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/index.js",
-    "lib/invariant.js",
     "lib/skill.js",
     "dsh-skill-creator",
     "cordis.patch.yml",
-    "dsh.plugin.json",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\" \"dsh-skill-creator/scripts/test/**/*.test.mjs\"",
-    "package:registry": "node scripts/package-registry.mjs",
     "prepublishOnly": "npm test"
   },
   "dsh": {
@@ -30,9 +26,8 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-invariants": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-skill": "^0.2.0-rc.1",
-    "@deepseek-ai/cordis": "~4.0.4"
+    "@deepseek-ai/dsh-skill": ">=0.2.0-rc.1 <0.4.0",
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.1 <4.3.0"
   },
   "license": "MIT",
   "publishConfig": {
@@ -44,6 +39,7 @@
     "url": "git+https://github.com/TheHeartFickle/dsh-skill-creator.git"
   },
   "engines": {
+    "dsh": ">=0.2.0-rc.1 <0.4.0",
     "node": ">=20"
   },
   "keywords": [

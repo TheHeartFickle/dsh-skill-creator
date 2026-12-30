@@ -1,16 +1,20 @@
 {
   "name": "@the-heart-fickle/dsh-skill-creator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH plugin that bundles the dsh-skill-creator skill: create, benchmark, review, and iterate DSH skills.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/index.js",
     "lib/skill.js",
+    "locale",
+    "icon.svg",
     "dsh-skill-creator",
     "cordis.patch.yml",
     "README.md",

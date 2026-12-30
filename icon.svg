@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Skill creator">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1e2430"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="13.25" fill="none" stroke="#3b4354" stroke-width="1.5"/>
+  <path d="M14 21c5-2 11-2 18 2v26c-7-4-13-4-18-2Z" fill="#2c313c" stroke="#61afef" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 21c-5-2-11-2-18 2v26c7-4 13-4 18-2Z" fill="#2c313c" stroke="#c678dd" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 23v26" stroke="#3e4452" stroke-width="2"/>
+  <path d="M22 29h6M22 35h6M36 29h6M36 35h6" stroke="#7f848e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M47 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#e5c07b"/>
+</svg>
